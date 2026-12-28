@@ -78,3 +78,11 @@ n.lang="ru-RU",n.interimResults=!0,n.maxAlternatives=1,n.continuous=!1;let r="";
 c("voiceTextToggle").addEventListener("click",()=>{c("voiceForm").hidden?Je():(c("voiceForm").hidden=!0,c("voiceTextToggle").setAttribute("aria-expanded","false"))}),e.querySelectorAll(".nav-dropdown").forEach(t=>t.addEventListener("toggle",()=>{t.open&&e.querySelectorAll(".nav-dropdown[open]").forEach(e=>{e!==t&&(e.open=!1)})})),e.addEventListener("click",t=>{
 t.target.closest(".nav-dropdown")||e.querySelectorAll(".nav-dropdown[open]").forEach(e=>e.open=!1)}),c("voiceForm").addEventListener("submit",e=>{e.preventDefault(),Ie(),x.value.trim()?ue(x.value,!0):Je()}),Ce.addEventListener("click",()=>{if(X){const e=X;if(!g)return;g=!1,z.textContent="Распознаю…",clearTimeout(Se),Se=setTimeout(()=>{X===e&&Ue("timeout")},8e3);try{e.stop()}catch{
 X===e&&Ue("aborted")}return}Ae()}),queueMicrotask(()=>e.querySelector(".marker[data-city=kazan].selected[aria-pressed=false]")?.classList.remove("selected")),e.host.dataset.mapVersion="1.0.35"}
+// Independent decoration for this demo only. Never block map initialization.
+if (location.origin === 'https://aa-demo.tilda.ws' &&
+    ['/map_aarussia','/map_aarussia/'].includes(location.pathname)) {
+  queueMicrotask(() => {
+    if (document.getElementById('aa-map-kit') && !document.getElementById('aany-top'))
+      import('./aa-newyear.js?v=1').catch(() => {});
+  });
+}
